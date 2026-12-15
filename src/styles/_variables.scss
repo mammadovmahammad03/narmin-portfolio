@@ -1,0 +1,36 @@
+// ---------------------------------------------------------------------------
+// Sass-side design tokens.
+// Runtime/theming tokens live as CSS custom properties in app/globals.scss so
+// they can be swapped by the theme toggle; these are compile-time only.
+// ---------------------------------------------------------------------------
+
+// Breakpoints — mirrored from the responsive targets in the brief.
+$bp-360: 360px;
+$bp-390: 390px;
+$bp-430: 430px;
+$bp-768: 768px;
+$bp-1024: 1024px;
+$bp-1280: 1280px;
+$bp-1440: 1440px;
+
+// Motion — slow, elegant, intentional.
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+$ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+$dur-xs: 0.2s;
+$dur-sm: 0.35s;
+$dur-md: 0.6s;
+$dur-lg: 1s;
+
+// Layout
+$max-width: 1680px;
+$gutter: clamp(1.25rem, 4.5vw, 5rem);
+
+// Depth
+$z-canvas: 0;
+$z-content: 1;
+$z-cursor: 9999;
+$z-nav: 900;
+$z-menu: 950;
+$z-loader: 990;

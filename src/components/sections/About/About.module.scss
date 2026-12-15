@@ -1,0 +1,124 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.about {
+  position: relative;
+  padding-block: clamp(5rem, 14vh, 10rem);
+}
+
+.inner {
+  @include container;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 7vw, 8rem);
+  align-items: start;
+
+  @include mq-down($bp-1024) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Copy ----------------------------------------------------------------- */
+
+.body {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  max-width: 62ch;
+
+  p {
+    color: var(--muted-strong);
+  }
+
+  em {
+    font-style: normal;
+    color: var(--foreground);
+  }
+}
+
+.lead {
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--foreground);
+  margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+/* --- Aside ---------------------------------------------------------------- */
+
+.aside {
+  display: grid;
+  gap: 0.75rem;
+  position: sticky;
+  top: clamp(6rem, 14vh, 8rem);
+
+  @include mq-down($bp-1024) {
+    position: static;
+  }
+}
+
+.asideLabel {
+  @include label;
+
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+
+  &:not(:first-of-type) {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
+.timeline,
+.languages {
+  display: grid;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, auto) minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: clamp(0.85rem, 1.6vw, 1.15rem);
+  border-bottom: 1px solid var(--border);
+  transition: border-color $dur-sm $ease-out;
+
+  @include hover-capable {
+    &:hover {
+      border-bottom-color: var(--border-strong);
+    }
+  }
+}
+
+.languages .row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+}
+
+.year {
+  @include label;
+
+  color: var(--accent);
+  padding-top: 0.15em;
+}
+
+.rowBody {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.rowLabel {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.rowDetail {
+  @include label;
+
+  letter-spacing: 0.1em;
+}

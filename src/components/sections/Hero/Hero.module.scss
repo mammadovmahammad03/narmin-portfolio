@@ -1,0 +1,179 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100svh;
+  padding-block: clamp(7rem, 14vh, 11rem) clamp(2rem, 5vh, 3.5rem);
+  overflow: hidden;
+}
+
+/* Shown instead of the WebGL field on touch devices and reduced motion. */
+.fallback {
+  position: absolute;
+  inset: 0;
+  z-index: $z-canvas;
+  background:
+    radial-gradient(
+      70% 50% at 72% 88%,
+      var(--accent-soft) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 45% at 12% 12%,
+      color-mix(in srgb, var(--foreground) 6%, transparent) 0%,
+      transparent 72%
+    );
+}
+
+.inner {
+  @include container;
+
+  position: relative;
+  z-index: $z-content;
+  display: grid;
+  gap: clamp(1.75rem, 5vh, 3.75rem);
+  width: 100%;
+  will-change: transform;
+}
+
+/* --- Meta row ------------------------------------------------------------- */
+
+.topMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 3vw, 3.5rem);
+  padding-bottom: clamp(1rem, 2.5vw, 1.75rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.metaItem {
+  @include label;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--foreground);
+
+  &[data-status] {
+    margin-left: auto;
+    color: var(--muted-strong);
+
+    @include mq-down($bp-768) {
+      margin-left: 0;
+    }
+  }
+}
+
+.metaKey {
+  color: var(--muted);
+}
+
+.pulse {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent);
+  animation: breathe 2.8s $ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+
+  60% {
+    box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+/* --- Name ----------------------------------------------------------------- */
+
+.title {
+  display: grid;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+}
+
+/*
+ * The two lines are sized independently so they end up optically the same
+ * width — "Narmin" is 6 characters, "Gahramanova" is 11.
+ */
+.titleLine {
+  display: block;
+}
+
+/*
+ * Sized so both lines land on roughly the same measure: "NARMIN" is 6 caps,
+ * "GAHRAMANOVA" is 11, so the ratio is ~2.06:1. The vw values are set from the
+ * longer line — 11 caps of Space Grotesk run about 8em wide, and the container
+ * leaves ~91vw — with headroom left over so the name never touches the gutter
+ * at any viewport. The rem caps stop growth once the container maxes out.
+ */
+.titleFirst {
+  font-size: min(21.2vw, 22.3rem);
+}
+
+.titleLast {
+  font-size: min(10.4vw, 10.9rem);
+  color: var(--muted-strong);
+}
+
+/* --- Bottom row ----------------------------------------------------------- */
+
+.bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 5vw, 4rem);
+
+  @include mq-down($bp-1024) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.statement {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  max-width: 46ch;
+
+  p {
+    color: var(--muted-strong);
+  }
+
+  strong {
+    font-weight: inherit;
+    color: var(--foreground);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.indicator {
+  padding-bottom: 0.75rem;
+
+  @include mq-down($bp-1024) {
+    display: none;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

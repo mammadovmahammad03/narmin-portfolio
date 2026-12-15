@@ -1,0 +1,78 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.footer {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--border);
+}
+
+.inner {
+  @include container;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.identity {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  letter-spacing: -0.03em;
+}
+
+.role {
+  @include label;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 2.5vw, 2rem);
+
+  a,
+  .top {
+    @include label;
+
+    position: relative;
+    color: var(--foreground);
+    transition: color $dur-sm $ease-out;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: -0.35em;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform $dur-md $ease-out;
+    }
+
+    @include hover-capable {
+      &:hover {
+        color: var(--accent);
+      }
+
+      &:hover::after {
+        transform: scaleX(1);
+        transform-origin: left center;
+      }
+    }
+  }
+}
+
+.copyright {
+  @include label;
+
+  flex-basis: 100%;
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--border);
+}

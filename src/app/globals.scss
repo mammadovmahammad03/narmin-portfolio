@@ -1,0 +1,256 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+/* ==========================================================================
+   1. Color system — one accent, everything else neutral.
+      Swap --accent (and its pair) to rebrand the entire site.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --background: #08080a;
+  --background-soft: #0f0f12;
+  --background-raised: #141418;
+  --foreground: #efefea;
+  --muted: #85858c;
+  --muted-strong: #a8a8ae;
+  --border: rgb(239 239 234 / 12%);
+  --border-strong: rgb(239 239 234 / 22%);
+  --accent: #4e6bff;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgb(78 107 255 / 14%);
+  --shadow: 0 30px 80px -40px rgb(0 0 0 / 90%);
+  --grain-opacity: 0.035;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: #f4f4f0;
+  --background-soft: #eaeae4;
+  --background-raised: #ffffff;
+  --foreground: #101014;
+  --muted: #6e6e76;
+  --muted-strong: #4a4a52;
+  --border: rgb(16 16 20 / 14%);
+  --border-strong: rgb(16 16 20 / 26%);
+  --accent: #2f47d6;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgb(47 71 214 / 10%);
+  --shadow: 0 30px 80px -46px rgb(16 16 20 / 40%);
+  --grain-opacity: 0.02;
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   2. Reset
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis owns scrolling; native smooth would fight it. */
+}
+
+body {
+  min-height: 100svh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.42vw + 0.86rem, 1.0625rem);
+  line-height: 1.6;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition:
+    background-color $dur-md $ease-out,
+    color $dur-md $ease-out;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* ==========================================================================
+   3. Focus — always visible for keyboard users, never for mouse users.
+   ========================================================================== */
+
+:focus-visible {
+  @include focus-ring;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.skipLink {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: $z-cursor;
+  padding: 0.75rem 1.25rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transform: translateY(-160%);
+  transition: transform $dur-sm $ease-out;
+
+  &:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   4. Utilities
+   ========================================================================== */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Applied to <html> while the loader is on screen. */
+.isLoading,
+.menuOpen {
+  overflow: hidden;
+}
+
+/* Very fine film grain — kills banding on the large dark fields. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ==========================================================================
+   5. Reduced motion — honour it globally, not per component.
+   ========================================================================== */
+
+@include reduced-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  body::after {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   6. Custom cursor takeover — only while the component is actually mounted.
+   ========================================================================== */
+
+@include hover-capable {
+  html[data-custom-cursor="true"],
+  html[data-custom-cursor="true"] * {
+    cursor: none;
+  }
+}
+
+/* ==========================================================================
+   7. Scrollbar — the default one all but disappears on a near-black page.
+   ========================================================================== */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 3px solid var(--background);
+  border-radius: 999px;
+
+  &:hover {
+    background: var(--muted);
+  }
+}

@@ -1,0 +1,128 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.contact {
+  position: relative;
+  padding-block: clamp(6rem, 18vh, 12rem);
+  overflow: hidden;
+
+  /* A single soft bloom behind the CTA — the only glow on the whole site. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto -10% -45% -10%;
+    aspect-ratio: 2 / 1;
+    background: radial-gradient(
+      50% 50% at 50% 50%,
+      var(--accent-soft) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+}
+
+.inner {
+  @include container;
+
+  position: relative;
+  z-index: $z-content;
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.label {
+  @include label;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted-strong);
+}
+
+.dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.title {
+  display: grid;
+  font-size: clamp(2.25rem, 8vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.titleLine {
+  display: block;
+}
+
+.titleAccent {
+  color: var(--muted-strong);
+}
+
+.support {
+  max-width: 42ch;
+  margin-top: clamp(0.5rem, 1.5vw, 1rem);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  color: var(--muted-strong);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.75rem, 1.5vw, 1rem);
+  margin-top: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+/* --- Detail rows ---------------------------------------------------------- */
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--border);
+}
+
+.detail {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.detailLabel {
+  @include label;
+}
+
+.detailValue {
+  position: relative;
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.4vw, 1.75rem);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+a.detailValue {
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.1em;
+    height: 1px;
+    background: currentcolor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform $dur-md $ease-out;
+  }
+
+  @include hover-capable {
+    &:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+}

@@ -1,0 +1,68 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.wrap {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding-block: clamp(6rem, 16vh, 10rem);
+}
+
+.inner {
+  @include container;
+
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  justify-items: start;
+  max-width: 60rem;
+}
+
+.code {
+  @include label;
+
+  color: var(--accent);
+}
+
+.title {
+  font-size: clamp(2.25rem, 8vw, 6rem);
+  letter-spacing: -0.045em;
+  max-width: 14ch;
+}
+
+.copy {
+  max-width: 42ch;
+  color: var(--muted-strong);
+}
+
+.link {
+  @include label;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: clamp(0.5rem, 2vw, 1.25rem);
+  padding: 1rem 1.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--foreground);
+  transition:
+    border-color $dur-sm $ease-out,
+    color $dur-sm $ease-out;
+
+  @include hover-capable {
+    &:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+}
+
+.arrow {
+  transition: transform $dur-md $ease-out;
+
+  @include hover-capable {
+    .link:hover & {
+      transform: translateX(0.35rem);
+    }
+  }
+}

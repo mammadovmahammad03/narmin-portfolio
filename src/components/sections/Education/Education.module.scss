@@ -1,0 +1,79 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.education {
+  position: relative;
+  padding-block: clamp(5rem, 14vh, 10rem);
+  background: var(--background-soft);
+}
+
+.inner {
+  @include container;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 7vw, 7rem);
+
+  @include mq-down($bp-768) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 3rem);
+  }
+}
+
+.column {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-content: start;
+}
+
+.columnLabel {
+  @include label;
+
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.entry {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.period {
+  @include label;
+
+  color: var(--accent);
+}
+
+.title {
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+  letter-spacing: -0.035em;
+  max-width: 20ch;
+}
+
+.institution {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  letter-spacing: -0.02em;
+  color: var(--muted-strong);
+}
+
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.meta {
+  @include label;
+
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--foreground);
+}

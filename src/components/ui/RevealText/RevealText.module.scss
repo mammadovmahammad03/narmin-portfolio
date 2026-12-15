@@ -1,0 +1,32 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.reveal {
+  display: block;
+  /* Hidden until GSAP takes over so nothing flashes un-animated. */
+  visibility: hidden;
+
+  @include reduced-motion {
+    visibility: visible;
+  }
+}
+
+/* No JS at all — text must still be readable. */
+:global(.no-js) .reveal {
+  visibility: visible;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders so the mask never clips a "g" or "y". */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.inner {
+  display: inline-block;
+  transform-origin: left top;
+  will-change: transform;
+}

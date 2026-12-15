@@ -1,0 +1,20 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: $z-canvas;
+  pointer-events: none;
+  /* Keep the field behind the headline instead of competing with it. */
+  mask-image: radial-gradient(
+    120% 80% at 50% 78%,
+    #000 20%,
+    rgb(0 0 0 / 45%) 55%,
+    transparent 88%
+  );
+
+  canvas {
+    display: block;
+  }
+}

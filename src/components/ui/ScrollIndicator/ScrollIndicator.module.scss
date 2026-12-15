@@ -1,0 +1,51 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.label {
+  @include label;
+}
+
+.line {
+  position: relative;
+  display: block;
+  width: clamp(2.5rem, 6vw, 5rem);
+  height: 1px;
+  overflow: hidden;
+  background: var(--border-strong);
+}
+
+.pulse {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: sweep 2.6s $ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  45% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  55% {
+    transform: scaleX(1);
+    transform-origin: right center;
+  }
+
+  100% {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+}

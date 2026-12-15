@@ -1,0 +1,247 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: $z-menu;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  clip-path: inset(0% 0% 100% 0%);
+}
+
+.bar {
+  @include container;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: none;
+  padding-block: clamp(1rem, 2.2vw, 1.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.barLabel {
+  @include label;
+}
+
+.close {
+  @include label;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--foreground);
+  transition: color $dur-sm $ease-out;
+
+  @include hover-capable {
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.closeIcon {
+  position: relative;
+  width: 0.85rem;
+  height: 0.85rem;
+
+  span {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentcolor;
+  }
+
+  span:first-child {
+    transform: rotate(45deg);
+  }
+
+  span:last-child {
+    transform: rotate(-45deg);
+  }
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.inner {
+  @include container;
+
+  padding-block: clamp(2.5rem, 8vh, 6rem) clamp(3rem, 10vh, 7rem);
+}
+
+/* --- Header --------------------------------------------------------------- */
+
+.header {
+  display: grid;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.status {
+  @include label;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--accent);
+}
+
+.dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.title {
+  font-size: clamp(2.5rem, 9vw, 8rem);
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+}
+
+.tagline {
+  max-width: 40ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  letter-spacing: -0.02em;
+  color: var(--muted-strong);
+}
+
+/* --- Body ----------------------------------------------------------------- */
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+
+  @include mq-down($bp-1024) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.copy {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-content: start;
+}
+
+.block {
+  display: grid;
+  gap: 1rem;
+}
+
+.blockLabel {
+  @include label;
+
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.paragraph {
+  max-width: 62ch;
+  color: var(--muted-strong);
+}
+
+.list {
+  display: grid;
+  gap: 0.7rem;
+  max-width: 62ch;
+
+  li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: var(--muted-strong);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.72em;
+      left: 0;
+      width: 0.55rem;
+      height: 1px;
+      background: var(--accent);
+    }
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  @include label;
+
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 1.5rem;
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--border);
+
+  dt {
+    @include label;
+
+    margin-bottom: 0.4rem;
+  }
+
+  dd {
+    font-family: var(--font-display);
+    font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+/* --- Visual --------------------------------------------------------------- */
+
+.visual {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  position: sticky;
+  top: 0;
+
+  @include mq-down($bp-1024) {
+    position: static;
+    order: -1;
+  }
+}
+
+.caption {
+  @include label;
+
+  max-width: 34ch;
+  line-height: 1.7;
+  justify-self: center;
+  text-align: center;
+}

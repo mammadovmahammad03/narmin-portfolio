@@ -1,0 +1,65 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 100%;
+  padding: 0.5rem 0;
+  text-align: left;
+}
+
+.value {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.4vw, 1.75rem);
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.1em;
+    height: 1px;
+    background: currentcolor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform $dur-md $ease-out;
+  }
+
+  @include hover-capable {
+    .copy:hover &::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+  }
+}
+
+.status {
+  @include label;
+
+  flex: none;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition:
+    color $dur-sm $ease-out,
+    border-color $dur-sm $ease-out;
+
+  .copy[data-copied="true"] & {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

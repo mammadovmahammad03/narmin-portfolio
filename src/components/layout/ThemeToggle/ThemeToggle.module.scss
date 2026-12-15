@@ -1,0 +1,53 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem;
+  border-radius: 999px;
+}
+
+.track {
+  position: relative;
+  display: block;
+  width: 2.75rem;
+  height: 1.375rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transition: border-color $dur-sm $ease-out;
+
+  @include hover-capable {
+    .toggle:hover & {
+      border-color: var(--accent);
+    }
+  }
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  left: 0.1875rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--foreground);
+  transform: translate(0, -50%);
+  transition:
+    transform $dur-md $ease-in-out,
+    background-color $dur-sm $ease-out;
+
+  .toggle[data-theme-state="light"] & {
+    transform: translate(1.25rem, -50%);
+    background: var(--accent);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
