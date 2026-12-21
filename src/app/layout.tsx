@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 
 import Footer from "@/components/layout/Footer/Footer";
 import Navbar from "@/components/layout/Navbar/Navbar";
@@ -24,11 +25,15 @@ const body = Inter({
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+// Self-hosted: next/font/google fails to resolve JetBrains Mono in the Linux
+// CI build (Turbopack). Same file Google serves for the latin subset, OFL 1.1.
+const mono = localFont({
+  src: "./fonts/JetBrainsMono-latin.woff2",
+  weight: "400 500",
   variable: "--font-mono",
   display: "swap",
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+  adjustFontFallback: false,
 });
 
 const description =
