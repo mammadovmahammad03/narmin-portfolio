@@ -1,4 +1,5 @@
 import type { PhoneScreen } from "@/components/ui/PhoneMock/PhoneMock";
+import { withBasePath } from "@/lib/basePath";
 
 export type Project = {
   id: string;
@@ -50,11 +51,11 @@ export const projects: Project[] = [
     ],
     screens: [
       {
-        src: "/projects/aisha-couture/catalogue.webp",
+        src: withBasePath("/projects/aisha-couture/catalogue.webp"),
         alt: "Aisha Couture couture collection listing, shown at phone width",
       },
       {
-        src: "/projects/aisha-couture/home.webp",
+        src: withBasePath("/projects/aisha-couture/home.webp"),
         alt: "Aisha Couture home screen with the collection hero, shown at phone width",
       },
     ],

@@ -13,22 +13,31 @@ npm run dev      # http://localhost:3000
 
 ```bash
 npm run lint     # ESLint
-npm run build    # production build
-npm run start    # serve the production build
+npm run build    # static export into out/
 ```
 
-## Before deploying
+## Deploying
 
-Set the canonical site URL — it drives `metadataBase`, Open Graph, `robots.txt` and `sitemap.xml`:
+The site is a static export (`output: "export"`) hosted on **GitHub Pages**.
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and
+publishes it on every push to `main` — push and it is live a minute or two later.
 
-```bash
-# .env.local
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-```
+The workflow sets two variables from the Pages configuration:
 
-Without it the build falls back to the placeholder in [`src/data/site.ts`](src/data/site.ts).
+| Variable | Without a custom domain | With a custom domain |
+| --- | --- | --- |
+| `NEXT_PUBLIC_BASE_PATH` | `/narmin-portfolio` | empty |
+| `NEXT_PUBLIC_SITE_URL` | `https://<user>.github.io/narmin-portfolio` | `https://your-domain.com` |
 
-Deploying to Vercel: import the repository, add `NEXT_PUBLIC_SITE_URL`, deploy. No other configuration is required — every route is statically prerendered.
+`NEXT_PUBLIC_SITE_URL` drives `metadataBase`, Open Graph, `robots.txt` and `sitemap.xml`.
+
+### Custom domain
+
+1. Repository → **Settings → Pages → Custom domain** → enter the domain → Save.
+2. At the registrar, add DNS records: four `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a `CNAME` for `www` → `<user>.github.io`.
+3. Once the DNS check passes, tick **Enforce HTTPS**, then re-run the workflow (Actions → Deploy to GitHub Pages → Run workflow) so the base path and URLs switch to the domain.
+
+Files in `/public` referenced by a plain `<a href>` or a `next/image` `src` must go through `withBasePath()` from [`src/lib/basePath.ts`](src/lib/basePath.ts).
 
 ## Editing the content
 

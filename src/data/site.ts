@@ -3,8 +3,13 @@
  * Everything here is taken verbatim from Narmin's CV — nothing is invented.
  */
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://narmin-gahramanova.vercel.app";
+import { withBasePath } from "@/lib/basePath";
+
+/** Set by the deploy workflow from the GitHub Pages URL (or the custom domain). */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://mammadovmahammad03.github.io/narmin-portfolio"
+).replace(/\/$/, "");
 
 export const site = {
   firstName: "Narmin",
@@ -17,7 +22,7 @@ export const site = {
   phoneHref: "tel:+994558955557",
   linkedin: "https://www.linkedin.com/in/narmin-gahramanova",
   /** Served from /public. Replace that file to update the CV everywhere. */
-  cv: "/Narmin_Gahramanova_CV.pdf",
+  cv: withBasePath("/Narmin_Gahramanova_CV.pdf"),
   cvFileName: "Narmin_Gahramanova_CV.pdf",
   availability: "Currently at AzeriMed MMC",
 } as const;
