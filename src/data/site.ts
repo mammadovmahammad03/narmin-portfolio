@@ -20,7 +20,7 @@ export const site = {
   email: "gahramanovanarmin02@gmail.com",
   phone: "+994 55 895 55 57",
   phoneHref: "tel:+994558955557",
-  linkedin: "https://www.linkedin.com/in/narmin-gahramanova",
+  linkedin: "https://www.linkedin.com/in/narmin-gahramanova-942796384",
   /** Served from /public. Replace that file to update the CV everywhere. */
   cv: withBasePath("/Narmin_Gahramanova_CV.pdf"),
   cvFileName: "Narmin_Gahramanova_CV.pdf",
