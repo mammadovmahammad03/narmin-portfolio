@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 
 import Footer from "@/components/layout/Footer/Footer";
@@ -11,22 +10,28 @@ import { site, SITE_URL } from "@/data/site";
 
 import "./globals.scss";
 
-/* Three faces, three jobs: headlines, running text, metadata. */
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "700"],
+/*
+ * Three faces, three jobs: headlines, running text, metadata.
+ *
+ * Self-hosted rather than next/font/google: under Turbopack on the Linux CI
+ * runner next/font/google fails to resolve the downloaded font files, which
+ * breaks the Pages build. These are the same latin-subset variable files
+ * Google Fonts serves (all three are SIL Open Font License 1.1).
+ */
+const display = localFont({
+  src: "./fonts/SpaceGrotesk-latin.woff2",
+  weight: "500 700",
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Inter({
-  subsets: ["latin"],
+const body = localFont({
+  src: "./fonts/Inter-latin.woff2",
+  weight: "100 900",
   variable: "--font-body",
   display: "swap",
 });
 
-// Self-hosted: next/font/google fails to resolve JetBrains Mono in the Linux
-// CI build (Turbopack). Same file Google serves for the latin subset, OFL 1.1.
 const mono = localFont({
   src: "./fonts/JetBrainsMono-latin.woff2",
   weight: "400 500",
